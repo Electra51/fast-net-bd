@@ -1,3 +1,9 @@
+import HeroSection from "@/Components/Pages/HomePage/HeroSection";
+
 export default function Home() {
-  return <div>this is fast net bd</div>;
+  return (
+    <div>
+      <HeroSection />
+    </div>
+  );
 }
