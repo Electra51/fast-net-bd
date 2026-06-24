@@ -48,7 +48,7 @@ const itemVariants = {
 
 const ProcessSection = () => {
   return (
-    <section className="py-16 lg:py-20 bg-white">
+    <section className="pb-20 pt-6 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -76,7 +76,7 @@ const ProcessSection = () => {
           viewport={{ once: true }}
         >
           {/* Connecting Line (Desktop) */}
-          <div className="hidden lg:block absolute top-10 left-[12%] right-[12%] h-[2px]">
+          <div className="hidden lg:block absolute top-10 left-[12%] right-[12%] h-0.5">
             <svg
               className="w-full h-full"
               preserveAspectRatio="none"
@@ -138,7 +138,7 @@ const ProcessSection = () => {
               <h3 className="text-lg font-bold text-gray-900 mb-2">
                 {step.title}
               </h3>
-              <p className="text-sm text-gray-500 leading-relaxed max-w-[220px] mx-auto lg:mx-0">
+              <p className="text-sm text-gray-500 leading-relaxed max-w-55 mx-auto lg:mx-0">
                 {step.description}
               </p>
             </motion.div>

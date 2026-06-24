@@ -47,7 +47,7 @@ const itemVariants = {
 
 const StatsSection = () => {
   return (
-    <section className="relative py-16 lg:py-20 overflow-hidden">
+    <section className="relative max-w-7xl mx-auto rounded-xl py-16 lg:py-20 overflow-hidden">
       {/* Dark Background with Red Wave */}
       <div className="absolute inset-0 bg-[#0a0a0a]" />
 
@@ -77,21 +77,21 @@ const StatsSection = () => {
       </motion.div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-center">
+        <div className="grid lg:grid-cols-[25%_75%] gap-8 lg:gap-12 items-center">
           {/* Left Content */}
           <motion.div
-            className="lg:col-span-2"
+            className=""
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4 leading-tight">
+            <h2 className="text-2xl lg:text-2xl font-semibold text-white mb-3 leading-tight">
               The Backbone of
               <br />
               <span className="text-white">Global Commerce</span>
             </h2>
-            <p className="text-gray-400 text-sm lg:text-base mb-8 leading-relaxed">
+            <p className="text-gray-400 text-sm lg:text-base max-w-70 mb-4 leading-6">
               Trusted by thousands of businesses every single day to keep the
               world connected.
             </p>
@@ -102,7 +102,7 @@ const StatsSection = () => {
 
           {/* Stats Grid */}
           <motion.div
-            className="lg:col-span-3 grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8"
+            className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 divide-x divide-white/10"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
@@ -115,20 +115,19 @@ const StatsSection = () => {
                 // variants={itemVariants}
               >
                 {/* Vertical Divider (except first) */}
-                {index > 0 && (
-                  <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-px h-16 bg-white/10" />
-                )}
+
+                {/* <div className="hidden md:block absolute left-0 top-1/2 -translate-y-1/2 w-px h-16 bg-white/10" /> */}
 
                 {/* Icon */}
                 <motion.div
-                  className="w-14 h-14 mx-auto mb-4 rounded-full bg-primary/20 flex items-center justify-center"
+                  className="w-12 h-12 mx-auto mb-3 rounded-full bg-primary/20 flex items-center justify-center"
                   whileHover={{ scale: 1.1, rotate: 5 }}
                 >
                   <stat.icon size={24} className="text-primary" />
                 </motion.div>
 
                 {/* Value */}
-                <h3 className="text-2xl lg:text-3xl font-bold text-white mb-1">
+                <h3 className="text-2xl lg:text-[17px] font-semibold text-white mb-1 text-nowrap pl-1">
                   {stat.value}
                 </h3>
 

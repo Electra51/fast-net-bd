@@ -65,7 +65,7 @@ const Navbar = () => {
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between h-16 lg:h-20">
             <motion.a
               href="/"
@@ -75,7 +75,7 @@ const Navbar = () => {
               transition={{ duration: 0.5, ease: "easeOut" }}
             >
               <Image
-                src="/images/logo.png"
+                src="/images/home/logo1.png"
                 alt="Fastnet BD Logo"
                 width={120}
                 height={40}

@@ -49,7 +49,7 @@ const MobileMenu = ({ isOpen, onClose, navLinks }: MobileMenuProps) => {
           >
             <div className="flex items-center justify-between p-5 border-b border-gray-100">
               <Image
-                src="/images/logo.png"
+                src="/images/home/logo1.png"
                 alt="Fastnet BD Logo"
                 width={100}
                 height={32}

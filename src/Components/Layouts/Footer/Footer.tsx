@@ -116,7 +116,7 @@ const Footer = () => {
           >
             <div className="mb-6">
               <Image
-                src="/images/logo.png"
+                src="/images/home/logo2.png"
                 alt="Fastnet BD Logo"
                 width={140}
                 height={50}

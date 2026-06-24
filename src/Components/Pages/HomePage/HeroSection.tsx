@@ -30,8 +30,8 @@ const features = [
 
 const HeroSection = () => {
   return (
-    <section className="relative h-min-screen flex items-center pt-20 overflow-hidden ">
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 lg:py-20">
+    <section className="relative h-min-screen flex items-center pt-24 overflow-hidden ">
+      <div className="relative max-w-7xl mx-auto px-4 md:py-14">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Left Content */}
           <motion.div
@@ -122,7 +122,7 @@ const HeroSection = () => {
                     <h3 className="text-sm lg:text-sm font-bold text-gray-900 mb-1 text-start text-nowrap">
                       {feature.title}
                     </h3>
-                    <p className="text-xs text-secondary text-start text-nowrap -mt-1">
+                    <p className="text-xs text-gray-500 text-start text-nowrap -mt-1">
                       {feature.description}
                     </p>
                   </div>
@@ -181,20 +181,9 @@ const HeroSection = () => {
                 style={{ originX: 0 }}
               />
             </motion.div>
-
-            {/* Decorative Elements */}
-            <motion.div
-              className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[90%] h-8 bg-primary/5 rounded-full blur-xl"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 1, delay: 0.8 }}
-            />
           </motion.div>
         </div>
       </div>
-
-      {/* Bottom Gradient */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-linear-to-t from-white to-transparent pointer-events-none" />
     </section>
   );
 };

@@ -5,7 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "FastNet BD | Fast & Reliable Fiber Internet Service Provider",
+    default:
+      "Fastnet BD- Best Isp in Uttara & Best IoT Solutions Provider in BD",
     template: "%s | FastNet BD",
   },
 

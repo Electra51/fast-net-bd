@@ -1,145 +1,226 @@
 "use client";
 
-import Button from "@/Components/UI/Button";
 import { motion } from "framer-motion";
 import { ArrowRight, Camera, Lock, Network, Phone, Wifi } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
-const services = [
-  {
-    icon: Wifi,
-    title: "Broadband Internet",
-    description:
-      "High-speed & reliable fiber internet for seamless connectivity.",
-    image: null,
-    span: "col-span-1",
-  },
-  {
-    icon: Network,
-    title: "Corporate Network",
-    description: "Secure, scalable & high-performance network solutions.",
-    image: null,
-    span: "col-span-1",
-  },
-  {
-    icon: Camera,
-    title: "CCTV Solutions",
-    description: "Advanced surveillance systems for 24/7 protection.",
-    image: "/images/services/cctv.png",
-    span: "col-span-1",
-  },
-  {
-    icon: Lock,
-    title: "Door Lock Solutions",
-    description: "Smart & secure door lock systems for modern business safety.",
-    image: "/images/services/door-lock.png",
-    span: "col-span-1",
-  },
-  {
-    icon: Phone,
-    title: "IP Phone Service",
-    description:
-      "Crystal clear communication with reliable IP phone solutions for your business.",
-    image: "/images/services/ip-phone.png",
-    span: "col-span-2",
-  },
-];
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
-  },
-};
-
-const ServicesSection = () => {
+export default function ServicesSection() {
   return (
-    <section className="py-16 lg:py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              className={`relative bg-white border border-gray-100 rounded-2xl p-6 lg:p-8 hover:shadow-xl hover:border-primary/20 transition-all duration-500 group overflow-hidden ${
-                service.span === "col-span-2" ? "md:col-span-2" : ""
-              }`}
-              whileHover={{ y: -5 }}
-            >
-              {/* Background Gradient on Hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-              <div className="relative flex flex-col h-full">
-                {/* Top Row: Icon + Title */}
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
-                    <service.icon
-                      size={22}
-                      className="text-primary group-hover:text-white transition-colors duration-300"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg lg:text-xl font-bold text-gray-900 mb-1">
-                      {service.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Image (if exists) */}
-                {service.image && (
-                  <div className="mt-4 flex justify-end">
-                    <motion.div
-                      className="w-32 h-32 lg:w-40 lg:h-40 relative"
-                      initial={{ scale: 0.8, opacity: 0 }}
-                      whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.3 }}
-                    >
-                      <Image
-                        src={service.image}
-                        alt={service.title}
-                        fill
-                        className="object-contain group-hover:scale-110 transition-transform duration-500"
-                      />
-                    </motion.div>
-                  </div>
-                )}
-
-                {/* Bottom Arrow Button */}
-                <div className="mt-auto pt-4">
-                  <Button
-                    variant="solid"
-                    size="sm"
-                    className="rounded-full w-10 h-10 !px-0 !py-0"
-                    href="/services"
-                  >
-                    <ArrowRight size={16} />
-                  </Button>
-                </div>
+    <section className="pb-20 pt-6 bg-white">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300"
+          >
+            <div className="grid grid-cols-[10%_90%] justify-start items-start gap-2.5 mb-4">
+              <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
+                <Wifi
+                  size={18}
+                  className="text-red-600 group-hover:text-white transition-colors duration-300"
+                />
               </div>
+              <div>
+                <h3 className="text-base lg:text-lg font-bold text-black mb-2 w-25 leading-6">
+                  Broadband Internet
+                </h3>
+                <p className="text-base text-gray-500 leading-relaxed max-w-lg w-45">
+                  High-speed & reliable fiber internet for seamless
+                  connectivity.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex justify-end items-end mt-10">
+              <Link
+                href="/services"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-transparent border border-gray-300 text-gray-600 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-white transition-colors duration-300"
+                aria-label="Learn more about Broadband Internet"
+              >
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </motion.div>
+
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300"
+          >
+            <div className="grid grid-cols-[10%_90%] justify-start items-start gap-2.5">
+              <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
+                <Network
+                  size={18}
+                  className="text-red-600 group-hover:text-white transition-colors duration-300"
+                />
+              </div>
+              <div>
+                <h3 className="text-base lg:text-lg font-bold text-black mb-2 w-25 leading-6">
+                  Corporate Network
+                </h3>
+                <p className="text-base text-gray-500 leading-relaxed mb-10.5 w-45">
+                  Secure, scalable & high-performance network solutions.
+                </p>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-transparent border border-gray-300 text-gray-600 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-white transition-colors duration-300"
+                  aria-label="Learn more about Corporate Network"
+                >
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <motion.div
+              className="w-32 h-32 relative ml-auto -mt-26"
+              initial={{ scale: 0.85, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+            >
+              <Image
+                src="/images/home/corporate.png"
+                alt="Corporate Network"
+                fill
+                className="object-contain group-hover:scale-110 transition-transform duration-300"
+              />
             </motion.div>
-          ))}
-        </motion.div>
+          </motion.div>
+
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300"
+          >
+            <div className="flex justify-start items-start gap-3 mb-4">
+              <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
+                <Camera
+                  size={18}
+                  className="text-red-600 group-hover:text-white transition-colors duration-300"
+                />
+              </div>
+              <div>
+                <h3 className="text-base lg:text-lg font-bold text-black mb-2  w-25 leading-6">
+                  CCTV Solutions
+                </h3>
+                <p className="text-base text-gray-500 leading-relaxed  mb-10.5 w-45">
+                  Advanced surveillance systems for 24/7 protection.
+                </p>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-transparent border border-gray-300 text-gray-600 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-white transition-colors duration-300"
+                  aria-label="Learn more about CCTV Solutions"
+                >
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <motion.div
+              className="w-32 h-32 relative ml-auto -mt-29"
+              initial={{ scale: 0.85, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+            >
+              <Image
+                src="/images/home/cctv.png"
+                alt="CCTV Solutions"
+                fill
+                className="object-contain group-hover:scale-110 transition-transform duration-300"
+              />
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300"
+          >
+            <div className="flex justify-start items-start gap-3 mb-4">
+              <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
+                <Lock
+                  size={18}
+                  className="text-red-600 group-hover:text-white transition-colors duration-300"
+                />
+              </div>
+              <div>
+                <h3 className="text-base lg:text-lg font-bold text-black mb-2  w-25 leading-6">
+                  Door Lock Solutions
+                </h3>
+                <p className="text-base text-gray-500 leading-relaxed  mb-10.5 w-45">
+                  Smart & secure door lock systems for modern business safety.
+                </p>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-transparent border border-gray-300 text-gray-600 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-white transition-colors duration-300"
+                  aria-label="Learn more about Door Lock Solutions"
+                >
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <motion.div
+              className="w-36 h-36 relative ml-auto -mt-38"
+              initial={{ scale: 0.85, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+            >
+              <Image
+                src="/images/home/doorlock.png"
+                alt="Door Lock Solutions"
+                fill
+                className="object-contain group-hover:scale-110 transition-transform duration-300"
+              />
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300 lg:col-span-2"
+          >
+            <div className="flex justify-start items-start gap-3 mb-4">
+              <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
+                <Phone
+                  size={18}
+                  className="text-red-600 group-hover:text-white transition-colors duration-300"
+                />
+              </div>
+              <div>
+                <h3 className="text-base lg:text-lg font-bold text-black mb-2">
+                  IP Phone Service
+                </h3>
+                <p className="text-base text-gray-500 leading-relaxed mb-12.5 w-55">
+                  Crystal clear communication with reliable IP phone solutions
+                  for your business.
+                </p>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-transparent border border-gray-300 text-gray-600 group-hover:bg-red-600 group-hover:border-red-600 group-hover:text-white transition-colors duration-300"
+                  aria-label="Learn more about IP Phone Service"
+                >
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+
+            <motion.div
+              className="w-66 h-66 relative ml-auto -mt-54"
+              initial={{ scale: 0.85, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2, duration: 0.4 }}
+            >
+              <Image
+                src="/images/home/IP-phone.png"
+                alt="IP Phone Service"
+                fill
+                className="object-contain group-hover:scale-110 transition-transform duration-300"
+              />
+            </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
-};
-
-export default ServicesSection;
+}
