@@ -9,7 +9,7 @@ import MobileMenu from "./MobileMenu";
 
 const navLinks = [
   { name: "Home", href: "/", active: true },
-  { name: "Services", href: "/services" },
+  { name: "Services", href: "/service" },
   { name: "Packages", href: "/packages" },
   { name: "Product", href: "/product" },
   { name: "Coverage", href: "/coverage" },
