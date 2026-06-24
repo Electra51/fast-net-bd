@@ -19,6 +19,7 @@ import {
   UserCircle,
   Wifi,
 } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 
 const categories = [
@@ -37,48 +38,42 @@ const services = [
     title: "Broadband Internet Solution",
     description:
       "High-speed & reliable internet for businesses with 99% uptime and reliable performance.",
-    // image:
-    //   "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=400&h=250&fit=crop",
+    image: "/images/service/bandwidth.jpg",
   },
   {
     icon: Network,
     title: "Corporate Network Solution",
     description:
       "Secure, scalable, and high-performance network solutions designed for your business.",
-    // image:
-    //   "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=250&fit=crop",
+    image: "/images/service/corporate-network.jpg",
   },
   {
     icon: Camera,
     title: "CCTV & Surveillance Solution",
     description:
       "Advanced surveillance systems for 24/7 protection and monitoring.",
-    // image:
-    //   "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=400&h=250&fit=crop",
+    image: "/images/service/cctv.jpg",
   },
   {
     icon: Lock,
     title: "Door Lock and Access Control Solution",
     description:
       "Smart and secure access control systems for modern businesses.",
-    // image:
-    //   "https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=250&fit=crop",
+    image: "/images/service/doorlock.jpg",
   },
   {
     icon: Phone,
     title: "IP Phone Service Solution",
     description:
       "Crystal clear communication with reliable IP phone solutions for your business.",
-    // image:
-    //   "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&h=250&fit=crop",
+    image: "/images/service/ip.jpg",
   },
   {
     icon: Settings,
     title: "Support & Maintenance Solution",
     description:
       "24/7 technical support and maintenance to keep your network running smoothly.",
-    // image:
-    //   "https://images.unsplash.com/photo-1588508065123-287b28e013da?w=400&h=250&fit=crop",
+    image: "/images/service/service.jpg",
   },
 ];
 
@@ -102,19 +97,19 @@ const ServicesList = () => {
   const [activeCategory, setActiveCategory] = useState("All Services");
 
   return (
-    <section className="py-16 lg:py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-[280px_1fr] gap-8">
+    <section className="py-16 lg:py-20">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="grid lg:grid-cols-[244px_1fr] gap-8">
           {/* Left Sidebar */}
           <aside className="space-y-6">
             {/* Explore Services */}
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100"
+              className="bg-white rounded-xl p-5 border border-gray-200"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h3 className="text-lg font-bold text-gray-900 mb-5 flex items-center gap-2">
+              <h3 className="text-base font-bold text-black mb-3 flex items-center gap-2">
                 Explore Services
               </h3>
               <ul className="space-y-1">
@@ -124,8 +119,8 @@ const ServicesList = () => {
                       onClick={() => setActiveCategory(cat.name)}
                       className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 group ${
                         activeCategory === cat.name
-                          ? "bg-primary/10 text-primary"
-                          : "text-gray-600 hover:bg-gray-50 hover:text-primary"
+                          ? "bg-[#fdf9f9] text-primary"
+                          : "text-gray-600 hover:bg-[#fdf9f9] hover:text-primary"
                       }`}
                     >
                       <span className="flex items-center gap-3">
@@ -150,13 +145,13 @@ const ServicesList = () => {
 
             {/* Need Custom Solution CTA */}
             <motion.div
-              className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100"
+              className="bg-[#f9fafb] rounded-xl p-5 shadow-sm border border-gray-100"
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <h4 className="text-base font-bold text-gray-900 mb-2">
+              <h4 className="text-base font-bold text-black mb-2">
                 Need Custom Solution?
               </h4>
               <p className="text-sm text-gray-500 mb-4 leading-relaxed">
@@ -173,7 +168,7 @@ const ServicesList = () => {
           </aside>
 
           {/* Right Content */}
-          <div>
+          <div className=" border border-gray-200 rounded-xl p-5">
             {/* Header */}
             <motion.div
               className="flex items-center justify-between mb-8"
@@ -182,11 +177,11 @@ const ServicesList = () => {
               viewport={{ once: true }}
             >
               <div>
-                <h2 className="text-2xl lg:text-3xl font-bold text-gray-900">
+                <h2 className="text-2xl lg:text-xl font-bold text-black">
                   Our Services
                 </h2>
                 <motion.div
-                  className="w-10 h-[3px] bg-primary rounded-full mt-2"
+                  className="w-10 h-0.75 bg-primary rounded-full mt-2"
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
@@ -225,7 +220,7 @@ const ServicesList = () => {
                 >
                   <div className="flex flex-col md:flex-row md:items-center gap-5">
                     {/* Icon */}
-                    <div className="flex-shrink-0 w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                    <div className="shrink-0 w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
                       <service.icon
                         size={24}
                         className="text-primary group-hover:text-white transition-colors duration-300"
@@ -243,7 +238,7 @@ const ServicesList = () => {
                     </div>
 
                     {/* Contact Button */}
-                    <div className="flex-shrink-0">
+                    <div className="shrink-0">
                       <Button
                         variant="solid"
                         size="sm"
@@ -255,14 +250,14 @@ const ServicesList = () => {
                     </div>
 
                     {/* Image */}
-                    <div className="hidden lg:block flex-shrink-0 w-48 h-28 rounded-xl overflow-hidden bg-gray-100">
-                      {/* <Image
+                    <div className="hidden lg:block shrink-0 w-48 h-28 rounded-xl overflow-hidden bg-gray-100">
+                      <Image
                         src={service.image}
                         alt={service.title}
                         width={200}
                         height={120}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      /> */}
+                      />
                     </div>
                   </div>
                 </motion.div>
