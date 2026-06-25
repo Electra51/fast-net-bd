@@ -8,10 +8,16 @@ import Swal from "sweetalert2";
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
-  navLinks: { name: string; href: string; active?: boolean }[];
+  currentPath: string | null;
+  navLinks: { name: string; href: string }[];
 }
 
-const MobileMenu = ({ isOpen, onClose, navLinks }: MobileMenuProps) => {
+const MobileMenu = ({
+  isOpen,
+  onClose,
+  navLinks,
+  currentPath,
+}: MobileMenuProps) => {
   const handlePayBill = () => {
     Swal.fire({
       icon: "success",
@@ -66,26 +72,29 @@ const MobileMenu = ({ isOpen, onClose, navLinks }: MobileMenuProps) => {
 
             <nav className="px-5 py-4">
               <ul className="space-y-1">
-                {navLinks.map((link, index) => (
-                  <motion.li
-                    key={link.name}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.08 }}
-                  >
-                    <a
-                      href={link.href}
-                      className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 ${
-                        link.active
-                          ? "bg-primary/10 text-primary border-l-4 border-primary"
-                          : "text-gray-700 hover:bg-gray-50 hover:text-primary hover:pl-5"
-                      }`}
-                      onClick={onClose}
+                {navLinks.map((link, index) => {
+                  const isActive = currentPath === link.href;
+                  return (
+                    <motion.li
+                      key={link.name}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.08 }}
                     >
-                      {link.name}
-                    </a>
-                  </motion.li>
-                ))}
+                      <a
+                        href={link.href}
+                        className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-300 ${
+                          isActive
+                            ? "bg-primary/10 text-primary border-l-4 border-primary"
+                            : "text-gray-700 hover:bg-gray-50 hover:text-primary hover:pl-5"
+                        }`}
+                        onClick={onClose}
+                      >
+                        {link.name}
+                      </a>
+                    </motion.li>
+                  );
+                })}
               </ul>
             </nav>
 

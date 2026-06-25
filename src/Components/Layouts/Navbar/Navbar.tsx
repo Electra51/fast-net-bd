@@ -3,12 +3,13 @@
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { CreditCard, Menu, Phone } from "lucide-react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import MobileMenu from "./MobileMenu";
 
 const navLinks = [
-  { name: "Home", href: "/", active: true },
+  { name: "Home", href: "/" },
   { name: "Services", href: "/service" },
   { name: "Packages", href: "/packages" },
   { name: "Product", href: "/product" },
@@ -18,6 +19,7 @@ const navLinks = [
 ];
 
 const Navbar = () => {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
@@ -86,32 +88,39 @@ const Navbar = () => {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  className={`relative px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 group ${
-                    link.active
-                      ? "text-primary"
-                      : "text-black hover:text-primary"
-                  }`}
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.06 }}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  {link.name}
-                  {/* Active / Hover Indicator */}
-                  <motion.span
-                    className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.75 rounded-full bg-primary ${
-                      link.active ? "w-10" : "w-0 group-hover:w-10"
+              {navLinks.map((link, index) => {
+                const isActive = pathname === link.href;
+                return (
+                  <motion.a
+                    key={link.name}
+                    href={link.href}
+                    className={`relative px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-300 group ${
+                      isActive
+                        ? "text-primary"
+                        : "text-black hover:text-primary"
                     }`}
-                    layoutId="navbar-indicator"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                </motion.a>
-              ))}
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.06 }}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.97 }}
+                  >
+                    {link.name}
+                    {/* Active / Hover Indicator */}
+                    <motion.span
+                      className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.75 rounded-full bg-primary ${
+                        isActive ? "w-10" : "w-0 group-hover:w-10"
+                      }`}
+                      layoutId="navbar-indicator"
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 30,
+                      }}
+                    />
+                  </motion.a>
+                );
+              })}
             </nav>
 
             {/* Right Side - Phone & Pay Bill */}
@@ -183,6 +192,7 @@ const Navbar = () => {
         isOpen={isMobileMenuOpen}
         onClose={() => setIsMobileMenuOpen(false)}
         navLinks={navLinks}
+        currentPath={pathname}
       />
     </>
   );
