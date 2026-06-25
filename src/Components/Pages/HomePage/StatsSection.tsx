@@ -47,7 +47,7 @@ const itemVariants = {
 
 const StatsSection = () => {
   return (
-    <section className="relative max-w-7xl mx-auto rounded-xl py-16 lg:py-20 overflow-hidden">
+    <section className="relative max-w-7xl mx-auto rounded-xl py-16 lg:py-14 overflow-hidden">
       {/* Dark Background with Red Wave */}
       <div className="absolute inset-0 bg-[#0a0a0a]" />
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { Headphones, Network, ShieldCheck, Zap } from "lucide-react";
+import { Building2, Headphones, Network, ShieldCheck, Zap } from "lucide-react";
 import Image from "next/image";
 
 const features = [
@@ -50,42 +50,22 @@ const myVariants: Variants = {
 const ServicesHero = () => {
   return (
     <section className="relative h-min-screen flex items-center pt-24 overflow-hidden">
-      <div className="relative max-w-7xl mx-auto px-4">
-        {/* Breadcrumb */}
-        {/* <motion.nav
-          className="flex items-center gap-2 mb-6"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          <Link
-            href="/"
-            className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-primary transition-colors"
-          >
-            <Home size={14} />
-            Home
-          </Link>
-          <ChevronRight size={14} className="text-gray-400" />
-          <span className="text-sm font-medium text-primary">Services</span>
-        </motion.nav> */}
-
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-          {/* Left Content */}
+      <div className="relative max-w-7xl mx-auto px-4 md:py-14">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <div className="mb-5">
-              <motion.p
-                className="text-primary font-bold text-sm lg:text-base mb-2 md:mb-4 tracking-tighter uppercase"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                Our Services
-              </motion.p>
-            </div>
+            {/* Tagline */}
+            <motion.p
+              className="text-primary font-bold text-sm lg:text-base mb-2 md:mb-4 tracking-tighter uppercase"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+            >
+              Our Services
+            </motion.p>
 
             <motion.h1
               className="text-4xl md:text-5xl lg:text-5xl font-bold text-gray-900 leading-11 lg:leading-15 tracking-tighter mb-2 md:mb-4"
@@ -116,9 +96,9 @@ const ServicesHero = () => {
           {/* Right Content - Router Image */}
           <motion.div
             className="relative"
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
           >
             {/* Red Circle Behind Router */}
             {/* <motion.div
@@ -128,21 +108,24 @@ const ServicesHero = () => {
               transition={{ duration: 0.8, delay: 0.4, type: "spring" }}
             /> */}
 
+            {/* Main Hero Image */}
             <motion.div
               className="relative z-10"
-              initial={{ y: 30, opacity: 0 }}
+              initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
+              transition={{ duration: 1, delay: 0.5 }}
             >
               <Image
                 src="/images/home/hero1.png"
-                alt="Fastnet BD Router"
-                width={600}
-                height={450}
+                alt="Fastnet BD Router - Ultrafast Connectivity"
+                width={800}
+                height={700}
                 className="w-full h-auto object-contain drop-shadow-2xl"
                 priority
               />
             </motion.div>
+
+           
           </motion.div>
         </div>
 

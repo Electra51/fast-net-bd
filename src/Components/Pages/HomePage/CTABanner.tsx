@@ -16,9 +16,9 @@ const CTABanner = () => {
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
         {/* Background Image */}
-        <div className="relative w-full aspect-21/7 md:aspect-21/4">
+        <div className="relative w-full aspect-21/7 md:aspect-21/3">
           <Image
-            src="/images/home/last-cover.png"
+            src="/images/home/last-cover1.png"
             alt="CTA Background"
             fill
             className="object-cover"

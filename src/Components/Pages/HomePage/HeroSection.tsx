@@ -30,7 +30,7 @@ const features = [
 
 const HeroSection = () => {
   return (
-    <section className="relative h-min-screen flex items-center pt-24 overflow-hidden ">
+    <section className="relative h-min-screen flex items-center pt-24 overflow-hidden">
       <div className="relative max-w-7xl mx-auto px-4 md:py-14">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Left Content */}

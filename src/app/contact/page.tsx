@@ -1,0 +1,32 @@
+import ContactForm from '@/Components/Pages/ContactPage/ContactForm';
+import ContactInfoCards from '@/Components/Pages/ContactPage/ContactInfoCards';
+import OfficeMap from '@/Components/Pages/ContactPage/OfficeMap';
+import QuickHelp from '@/Components/Pages/ContactPage/QuickHelp';
+import React from 'react'
+
+export const metadata = {
+  title: "Contact Us - Fastnet BD",
+  description: "Get in touch with Fastnet BD for ultrafast connectivity solutions.",
+};
+
+const page = () => {
+  return (
+   <main className="bg-gray-50 min-h-screen pt-20 lg:pt-24">
+      {/* Info Cards */}
+      <ContactInfoCards />
+
+      {/* Form + Map */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-12 lg:pb-16">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-6 lg:gap-8">
+          <ContactForm />
+          <OfficeMap />
+        </div>
+      </section>
+
+      {/* Quick Help */}
+      <QuickHelp />
+    </main>
+  )
+}
+
+export default page

@@ -1,3 +1,4 @@
+import ProductsCTA from "@/Components/Pages/ProductPage/ProductsCTA";
 import ProductsGrid from "@/Components/Pages/ProductPage/ProductsGrid";
 import ProductsHero from "@/Components/Pages/ProductPage/ProductsHero";
 
@@ -6,6 +7,7 @@ const page = () => {
     <div>
       <ProductsHero />
       <ProductsGrid />
+      <ProductsCTA/>
     </div>
   );
 };
