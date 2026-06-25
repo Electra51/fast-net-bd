@@ -47,7 +47,7 @@ const MobileMenu = ({
           />
 
           <motion.div
-            className="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white z-50 shadow-2xl overflow-y-auto"
+            className="z-60 fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white shadow-2xl overflow-y-auto"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}

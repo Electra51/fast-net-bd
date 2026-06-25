@@ -1,23 +1,23 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import ProductCard from "@/Components/UI/ProductCard";
+import { categories, products, type ProductCategory } from "@/products";
+import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import CategoryTabs from "./CategoryTabs";
-import { categories, products, type ProductCategory } from "@/products";
-import ProductCard from "@/Components/UI/ProductCard";
 
 const ProductsGrid = () => {
   const [activeCategory, setActiveCategory] = useState<ProductCategory | "all">(
-    "all"
+    "all",
   );
 
   const filteredProducts =
     activeCategory === "all"
       ? products
-      : products.filter((p:any) => p.category === activeCategory);
+      : products.filter((p: any) => p.category === activeCategory);
 
   return (
-    <section className="py-16 lg:py-20 bg-white">
+    <section className="py-16 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Category Tabs */}
         <CategoryTabs
@@ -57,12 +57,8 @@ const ProductsGrid = () => {
             transition={{ duration: 0.4 }}
           >
             {filteredProducts.length > 0 ? (
-              filteredProducts.map((product:any, index:number) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  index={index}
-                />
+              filteredProducts.map((product: any, index: number) => (
+                <ProductCard key={product.id} product={product} index={index} />
               ))
             ) : (
               <div className="col-span-full text-center py-20 text-gray-500">

@@ -1,6 +1,7 @@
 import CoverageGrid from "@/Components/Pages/CoveragePage/CoverageGrid";
-import CoverageHero from "@/Components/Pages/CoveragePage/CoverageHero";
 import CoverageStats from "@/Components/Pages/CoveragePage/CoverageStats";
+import PageHero from "@/Components/UI/PageHero";
+import { heroConfigs } from "@/config/heroConfig";
 
 export const metadata = {
   title: "Coverage - Fastnet BD",
@@ -11,7 +12,9 @@ export const metadata = {
 export default function CoveragePage() {
   return (
     <main className="bg-white min-h-screen">
-      <CoverageHero />
+      {/* <CoverageHero />
+       */}
+      <PageHero config={heroConfigs.coverage} />
       <CoverageGrid />
       <CoverageStats />
     </main>

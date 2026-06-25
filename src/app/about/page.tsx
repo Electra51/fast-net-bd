@@ -2,6 +2,8 @@ import CoverageSection from "@/Components/Pages/AboutPage/CoverageSection";
 import OurStory from "@/Components/Pages/AboutPage/OurStory";
 import StatsStrip from "@/Components/Pages/AboutPage/StatsStrip";
 import ValuesSection from "@/Components/Pages/AboutPage/ValuesSection";
+import PageHero from "@/Components/UI/PageHero";
+import { heroConfigs } from "@/config/heroConfig";
 
 export const metadata = {
   title: "About Us - Fastnet BD",
@@ -11,7 +13,8 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="bg-gray-50 min-h-screen pt-20 lg:pt-24">
+    <main>
+      <PageHero config={heroConfigs.about} />
       <StatsStrip />
       <OurStory />
       <CoverageSection />

@@ -4,8 +4,25 @@
 @theme {
   --color-primary: #e61d25;
   --color-secondary: #a9a8a7;
+  --breakpoint-xs: 400px;
 }
 
 body {
   font-family: "Google Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
 }

@@ -1,13 +1,15 @@
 import ProductsCTA from "@/Components/Pages/ProductPage/ProductsCTA";
 import ProductsGrid from "@/Components/Pages/ProductPage/ProductsGrid";
-import ProductsHero from "@/Components/Pages/ProductPage/ProductsHero";
+import PageHero from "@/Components/UI/PageHero";
+import { heroConfigs } from "@/config/heroConfig";
 
 const page = () => {
   return (
     <div>
-      <ProductsHero />
+      <PageHero config={heroConfigs.products} />
+      {/* <ProductsHero /> */}
       <ProductsGrid />
-      <ProductsCTA/>
+      <ProductsCTA />
     </div>
   );
 };

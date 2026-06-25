@@ -1,6 +1,7 @@
 import ProcessSection from "@/Components/Pages/ServicePage/ProcessSection";
-import ServicesHero from "@/Components/Pages/ServicePage/ServicesHero";
 import ServicesList from "@/Components/Pages/ServicePage/ServicesList";
+import PageHero from "@/Components/UI/PageHero";
+import { heroConfigs } from "@/config/heroConfig";
 
 export const metadata = {
   title: "Services - Fastnet BD",
@@ -9,7 +10,8 @@ export const metadata = {
 const page = () => {
   return (
     <div>
-      <ServicesHero />
+      <PageHero config={heroConfigs.services} />
+      {/* <ServicesHero /> */}
       <ServicesList />
       <ProcessSection />
     </div>
