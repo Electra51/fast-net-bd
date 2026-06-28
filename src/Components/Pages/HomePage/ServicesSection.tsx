@@ -7,12 +7,12 @@ import Link from "next/link";
 
 export default function ServicesSection() {
   return (
-    <section className="pb-20 pt-6 bg-white">
+    <section className="pb-12 lg:pb-20 pt-6 px-4 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <motion.div
             whileHover={{ y: -4 }}
-            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300"
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-66 hover:shadow-lg hover:border-red-200 transition-all duration-300"
           >
             <div className="grid grid-cols-[10%_90%] justify-start items-start gap-2.5 mb-4">
               <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
@@ -45,7 +45,7 @@ export default function ServicesSection() {
 
           <motion.div
             whileHover={{ y: -4 }}
-            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300"
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-66 hover:shadow-lg hover:border-red-200 transition-all duration-300"
           >
             <div className="grid grid-cols-[10%_90%] justify-start items-start gap-2.5">
               <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
@@ -89,7 +89,7 @@ export default function ServicesSection() {
 
           <motion.div
             whileHover={{ y: -4 }}
-            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300"
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-66 hover:shadow-lg hover:border-red-200 transition-all duration-300"
           >
             <div className="flex justify-start items-start gap-3 mb-4">
               <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
@@ -133,7 +133,7 @@ export default function ServicesSection() {
 
           <motion.div
             whileHover={{ y: -4 }}
-            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300"
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-66 hover:shadow-lg hover:border-red-200 transition-all duration-300"
           >
             <div className="flex justify-start items-start gap-3 mb-4">
               <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
@@ -177,7 +177,7 @@ export default function ServicesSection() {
 
           <motion.div
             whileHover={{ y: -4 }}
-            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-70 hover:shadow-lg hover:border-red-200 transition-all duration-300 lg:col-span-2"
+            className="relative group overflow-hidden bg-white border border-gray-200 rounded-xl px-6 py-6 h-66 hover:shadow-lg hover:border-red-200 transition-all duration-300 lg:col-span-2"
           >
             <div className="flex justify-start items-start gap-3 mb-4">
               <div className="w-9 h-9 rounded-full bg-red-50 flex items-center justify-center group-hover:bg-red-600 transition-colors duration-300">
@@ -205,7 +205,7 @@ export default function ServicesSection() {
             </div>
 
             <motion.div
-              className="w-66 h-66 relative ml-auto -mt-54"
+              className="w-40 md:w-66 h-66 relative ml-auto -mt-44 md:-mt-54"
               initial={{ scale: 0.85, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
