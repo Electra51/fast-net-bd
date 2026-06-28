@@ -37,7 +37,7 @@ const ProductsGrid = () => {
             Our Products
           </h2>
           <motion.div
-            className="w-10 h-[3px] bg-primary rounded-full mt-2"
+            className="w-10 h-0.75 bg-primary rounded-full mt-2"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}

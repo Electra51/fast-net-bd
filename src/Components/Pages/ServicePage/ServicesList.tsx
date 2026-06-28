@@ -100,9 +100,7 @@ const ServicesList = () => {
     <section className="py-10 lg:py-10">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-[244px_1fr] gap-8">
-          {/* Left Sidebar */}
           <aside className="space-y-6">
-            {/* Explore Services */}
             <motion.div
               className="bg-white rounded-xl p-5 border border-gray-200"
               initial={{ opacity: 0, x: -20 }}
@@ -143,7 +141,6 @@ const ServicesList = () => {
               </ul>
             </motion.div>
 
-            {/* Need Custom Solution CTA */}
             <motion.div
               className="bg-[#f9fafb] rounded-xl p-5 shadow-sm border border-gray-100"
               initial={{ opacity: 0, x: -20 }}
@@ -167,9 +164,7 @@ const ServicesList = () => {
             </motion.div>
           </aside>
 
-          {/* Right Content */}
           <div className=" border border-gray-200 rounded-xl p-5">
-            {/* Header */}
             <motion.div
               className="flex items-center justify-between mb-8"
               initial={{ opacity: 0, y: -10 }}
@@ -203,7 +198,6 @@ const ServicesList = () => {
               </div>
             </motion.div>
 
-            {/* Services List */}
             <motion.div
               className="space-y-4"
               variants={containerVariants}
@@ -219,7 +213,6 @@ const ServicesList = () => {
                   whileHover={{ x: 4 }}
                 >
                   <div className="flex flex-col md:flex-row md:items-center gap-5">
-                    {/* Icon */}
                     <div className="shrink-0 w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
                       <service.icon
                         size={24}
@@ -227,7 +220,6 @@ const ServicesList = () => {
                       />
                     </div>
 
-                    {/* Content */}
                     <div className="flex-1 min-w-0">
                       <h3 className="text-lg font-bold text-gray-900 mb-1.5 group-hover:text-primary transition-colors duration-300">
                         {service.title}
@@ -237,7 +229,6 @@ const ServicesList = () => {
                       </p>
                     </div>
 
-                    {/* Contact Button */}
                     <div className="shrink-0">
                       <Button
                         variant="solid"
@@ -249,7 +240,6 @@ const ServicesList = () => {
                       </Button>
                     </div>
 
-                    {/* Image */}
                     <div className="hidden lg:block shrink-0 w-48 h-28 rounded-xl overflow-hidden bg-gray-100">
                       <Image
                         src={service.image}
