@@ -33,7 +33,7 @@ const itemVariants = {
 
 const CoverageStats = () => {
   return (
-    <section className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
+    <section className="py-7 lg:py-7 px-4 md:px-6">
       <motion.div
         className="max-w-7xl mx-auto bg-white border border-gray-100 rounded-2xl shadow-sm p-6 lg:p-10"
         initial={{ opacity: 0, y: 20 }}
@@ -62,7 +62,7 @@ const CoverageStats = () => {
 
                 {/* Icon */}
                 <motion.div
-                  className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center"
+                  className="shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center"
                   whileHover={{ scale: 1.1 }}
                 >
                   <Icon size={22} className="text-primary" />

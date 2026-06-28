@@ -222,7 +222,7 @@ const PageHero = ({ config }: PageHeroProps) => {
 
             {config.featuresCoverage && (
               <motion.div
-                className="w-100"
+                className="w-100 lg:w-100 md:w-150 grid md:grid-cols-2 md:gap-5"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7 }}
@@ -233,7 +233,7 @@ const PageHero = ({ config }: PageHeroProps) => {
                   return (
                     <motion.div
                       key={item.title}
-                      className="flex items-start gap-5 bg-white border-2 border-gray-100 rounded-2xl p-5 lg:p-4 hover:shadow-lg hover:border-gray-200 transition-all duration-300 group mt-3"
+                      className="flex items-start gap-5 bg-white border-2 border-gray-100 rounded-2xl p-5 lg:p-3 hover:shadow-lg hover:border-gray-200 transition-all duration-300 group mt-3"
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.4 + index * 0.15, duration: 0.5 }}
@@ -250,7 +250,7 @@ const PageHero = ({ config }: PageHeroProps) => {
 
                       {/* Content */}
                       <div className="flex-1 w-45 pt-1">
-                        <h3 className="text-base lg:text-lg font-bold text-gray-900 mb-1.5 leading-tight">
+                        <h3 className="text-base lg:text-base font-bold text-black mb-1.5 leading-tight">
                           {item.title}
                         </h3>
                         <p className="text-sm text-gray-600 leading-relaxed w-40">
@@ -301,7 +301,7 @@ const PageHero = ({ config }: PageHeroProps) => {
           </motion.div>
 
           <div
-            className={`absolute  sm:top-[5%] sm:right-0 lg:top-[-14%] right-3 xs:right-11 ${config?.page == "services" ? "xs:top-[23%]" : config?.page == "products" ? "top-[83%]" : config.page == "coverage" ? "lg:top-[-22%] xl:-right-31 2xl:-right-79 2xl:-top-25" : "top-[35%] xs:top-[38%]"} md:right-0 md:top-0 lg:right-0 xl:-right-7`}
+            className={`absolute  sm:top-[5%] sm:right-0 lg:top-[-14%] right-3 xs:right-11 ${config?.page == "services" ? "xs:top-[23%]" : config?.page == "products" ? "top-[83%]" : config.page == "coverage" ? "md:top-[-19%] lg:top-[-22%] xl:-right-31 2xl:-right-79 2xl:-top-25" : "top-[35%] xs:top-[38%]"} md:right-0 md:top-0 lg:right-0 xl:-right-7`}
           >
             {/* Right Content - Image */}
             <motion.div
@@ -349,7 +349,7 @@ const PageHero = ({ config }: PageHeroProps) => {
                   alt={config.imageAlt}
                   width={800}
                   height={700}
-                  className={`w-full h-auto xs:w-100 md:w-130  ${config.page == "packages" ? "lg:w-210 xl:w-236" : config.page == "products" ? "lg:w-158 xl:w-178" : config.page == "coverage" ? "md:w-260 xl:w-247" : "lg:w-150 xl:w-196"} object-contain`}
+                  className={`w-full h-auto xs:w-100 md:w-130  ${config.page == "packages" ? "lg:w-210 xl:w-236" : config.page == "products" ? "lg:w-158 xl:w-178" : config.page == "coverage" ? "md:w-260 xl:w-6xl" : "lg:w-150 xl:w-196"} object-contain`}
                   priority
                 />
               </motion.div>

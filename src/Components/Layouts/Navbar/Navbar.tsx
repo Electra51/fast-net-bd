@@ -58,7 +58,7 @@ const Navbar = () => {
   return (
     <>
       <motion.header
-        className={`fixed top-0 left-0 right-0 z-30 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-70 transition-all duration-500 ${
           isScrolled
             ? "bg-white/95 backdrop-blur-md shadow-lg shadow-black/5"
             : "bg-transparent"

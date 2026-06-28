@@ -33,8 +33,8 @@ const CoverageGrid = () => {
   );
 
   return (
-    <section className="py-16 lg:py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="pb-5 lg:pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
         {/* Header */}
         <motion.div
           className="text-center mb-10"
@@ -46,7 +46,7 @@ const CoverageGrid = () => {
             Coverage in Uttara
           </h2>
           <motion.div
-            className="w-10 h-[3px] bg-primary rounded-full mx-auto mb-4"
+            className="w-10 h-0.75 bg-primary rounded-full mx-auto mb-4"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
@@ -106,7 +106,7 @@ const CoverageGrid = () => {
               >
                 <MapPin
                   size={18}
-                  className="text-primary flex-shrink-0 group-hover:scale-110 transition-transform"
+                  className="text-primary shrink-0 group-hover:scale-110 transition-transform"
                 />
                 <span className="text-sm font-medium text-gray-700 group-hover:text-primary transition-colors truncate">
                   {location.name}
