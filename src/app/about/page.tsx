@@ -2,7 +2,9 @@ import CoverageSection from "@/Components/Pages/AboutPage/CoverageSection";
 import OurStory from "@/Components/Pages/AboutPage/OurStory";
 import StatsStrip from "@/Components/Pages/AboutPage/StatsStrip";
 import ValuesSection from "@/Components/Pages/AboutPage/ValuesSection";
+import CTABanner from "@/Components/UI/CTABanner";
 import PageHero from "@/Components/UI/PageHero";
+import { ctaConfigs } from "@/config/ctaConfig";
 import { heroConfigs } from "@/config/heroConfig";
 
 export const metadata = {
@@ -19,6 +21,7 @@ export default function AboutPage() {
       <OurStory />
       <CoverageSection />
       <ValuesSection />
+      <CTABanner {...ctaConfigs.about} />
     </main>
   );
 }

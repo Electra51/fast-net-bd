@@ -47,7 +47,7 @@ const itemVariants = {
 
 const StatsStrip = () => {
   return (
-    <section className="py-10 lg:py-14 px-4 sm:px-6 lg:px-8">
+    <section className="pb-10 lg:pb-14 px-4 sm:px-6 lg:px-8">
       <motion.div
         className="max-w-7xl mx-auto bg-white border border-gray-100 rounded-2xl shadow-sm p-6 lg:p-10"
         initial={{ opacity: 0, y: 20 }}
@@ -74,7 +74,7 @@ const StatsStrip = () => {
 
               {/* Icon */}
               <motion.div
-                className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center"
+                className="shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center"
                 whileHover={{ scale: 1.1 }}
               >
                 <stat.icon size={22} className="text-primary" />

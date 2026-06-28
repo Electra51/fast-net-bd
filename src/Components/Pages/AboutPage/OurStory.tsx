@@ -49,11 +49,11 @@ const OurStory = () => {
           >
             {/* Label */}
             <div className="mb-5">
-              <span className="text-primary font-bold text-xs tracking-[0.2em] uppercase">
+              <span className="text-primary font-bold text-xs lg:text-[13px] xl:text-sm mb-3 md:mb-4 lg:mb-3 xl:mb-4 tracking-tighter uppercase">
                 Our Story
               </span>
               <motion.div
-                className="mt-2 w-10 h-[2px] bg-primary"
+                className="mt-2 w-10 h-0.5 bg-primary"
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
@@ -63,18 +63,18 @@ const OurStory = () => {
             </div>
 
             {/* Heading */}
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight mb-6">
+            <h2 className="text-3xl md:text-4xl lg:text-4xl font-bold text-black leading-8 mb-6">
               Built on Trust.
               <br />
               Driven by <span className="text-primary">Innovation.</span>
             </h2>
 
             {/* Description */}
-            <p className="text-gray-600 text-base leading-relaxed mb-6">
+            <p className="text-black text-base leading-relaxed mb-3 max-w-md">
               Fastnet was founded with a simple belief — everyone deserves fast,
               reliable, and affordable internet.
             </p>
-            <p className="text-gray-600 text-base leading-relaxed mb-8">
+            <p className="text-black text-base leading-relaxed   max-w-md mb-5">
               From day one, we've focused on using the latest technology and
               delivering exceptional service to help our customers stay
               connected and ahead.
@@ -82,18 +82,18 @@ const OurStory = () => {
 
             {/* Server Room Image */}
             <motion.div
-              className="relative rounded-2xl overflow-hidden shadow-xl"
+              className="relative rounded-xl overflow-hidden shadow-xl"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3, duration: 0.6 }}
             >
               <Image
-                src="/about/server-room.png"
+                src="/images/about/serverrm.png"
                 alt="Fastnet BD Server Room"
                 width={600}
-                height={380}
-                className="w-full h-auto object-cover"
+                height={280}
+                className="w-full h-58 object-cover"
               />
             </motion.div>
           </motion.div>
@@ -120,7 +120,7 @@ const OurStory = () => {
                   transition={{ delay: index * 0.15, duration: 0.5 }}
                 >
                   {/* Icon Circle */}
-                  <div className="relative z-10 flex-shrink-0">
+                  <div className="relative z-10 shrink-0">
                     <motion.div
                       className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center"
                       whileHover={{ scale: 1.1, rotate: 5 }}
@@ -136,10 +136,10 @@ const OurStory = () => {
                     <span className="text-primary font-bold text-sm">
                       {item.year}
                     </span>
-                    <h3 className="text-lg font-bold text-gray-900 mt-1 mb-1.5">
+                    <h3 className="text-lg font-bold text-black mt-1 mb-1.5">
                       {item.title}
                     </h3>
-                    <p className="text-sm text-gray-500 leading-relaxed">
+                    <p className="text-sm text-black leading-relaxed max-w-sm">
                       {item.description}
                     </p>
                   </div>

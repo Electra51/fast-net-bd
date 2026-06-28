@@ -40,12 +40,12 @@ const ProductCard = ({ product, index }: ProductCardProps) => {
 
       {/* Features */}
       <ul className="space-y-2.5 mb-6 flex-1">
-        {product.features.map((feature:any) => (
+        {product.features.map((feature: any) => (
           <li
             key={feature}
             className="flex items-center gap-2.5 text-sm text-gray-600"
           >
-            <span className="flex-shrink-0 w-4 h-4 rounded-full bg-primary/10 flex items-center justify-center">
+            <span className="shrink-0 w-4 h-4 rounded-full bg-primary/10 flex items-center justify-center">
               <Check size={10} className="text-primary" strokeWidth={3} />
             </span>
             {feature}

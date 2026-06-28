@@ -31,9 +31,9 @@ const itemVariants = {
 
 const CoverageSection = () => {
   return (
-    <section className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
+    <section className="pb-12 lg:pb-16 px-4 sm:px-6 lg:px-8">
       <motion.div
-        className="max-w-7xl mx-auto bg-white border border-gray-100 rounded-2xl shadow-sm p-6 lg:p-10"
+        className="max-w-7xl mx-auto bg-white border border-gray-100 rounded-xl p-6 lg:p-10"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -45,7 +45,7 @@ const CoverageSection = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-2xl lg:text-3xl font-extrabold text-gray-900 leading-tight mb-2">
+            <h2 className="text-2xl lg:text-2xl font-bold text-black leading-tight mb-2">
               Proudly Covering
               <br />
               <span className="text-primary">Uttara and Nearby Areas</span>
@@ -73,7 +73,7 @@ const CoverageSection = () => {
               >
                 <MapPin
                   size={16}
-                  className="text-primary flex-shrink-0 group-hover:scale-110 transition-transform"
+                  className="text-primary shrink-0 group-hover:scale-110 transition-transform"
                 />
                 <span className="text-sm font-medium text-gray-700 group-hover:text-primary transition-colors truncate">
                   {location}

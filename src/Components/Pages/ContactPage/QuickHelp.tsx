@@ -42,7 +42,7 @@ const QuickHelp = () => {
   return (
     <section className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
       <motion.div
-        className="max-w-7xl mx-auto bg-gradient-to-br from-primary/5 via-white to-primary/5 rounded-2xl border border-primary/10 p-6 lg:p-10"
+        className="max-w-7xl mx-auto bg-linear-to-br from-primary/5 via-white to-primary/5 rounded-2xl border border-primary/10 p-6 lg:p-10"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -95,7 +95,7 @@ const QuickHelp = () => {
                 </div>
                 <ArrowRight
                   size={16}
-                  className="text-primary flex-shrink-0 mt-1 group-hover:translate-x-1 transition-transform"
+                  className="text-primary shrink-0 mt-1 group-hover:translate-x-1 transition-transform"
                 />
               </motion.a>
             ))}

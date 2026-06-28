@@ -2,7 +2,9 @@ import ContactForm from "@/Components/Pages/ContactPage/ContactForm";
 import ContactInfoCards from "@/Components/Pages/ContactPage/ContactInfoCards";
 import OfficeMap from "@/Components/Pages/ContactPage/OfficeMap";
 import QuickHelp from "@/Components/Pages/ContactPage/QuickHelp";
+import CTABanner from "@/Components/UI/CTABanner";
 import PageHero from "@/Components/UI/PageHero";
+import { ctaConfigs } from "@/config/ctaConfig";
 import { heroConfigs } from "@/config/heroConfig";
 
 export const metadata = {
@@ -28,6 +30,8 @@ const page = () => {
 
       {/* Quick Help */}
       <QuickHelp />
+
+      <CTABanner {...ctaConfigs.about} />
     </main>
   );
 };

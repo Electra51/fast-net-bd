@@ -45,7 +45,7 @@ const itemVariants = {
 
 const ValuesSection = () => {
   return (
-    <section className="py-12 lg:py-16 px-4 sm:px-6 lg:px-8">
+    <section className="pb-12 lg:pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
@@ -54,14 +54,14 @@ const ValuesSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="text-primary font-bold text-xs tracking-[0.2em] uppercase mb-3">
+          <p className="text-primary font-bold text-xs lg:text-[13px] xl:text-sm mb-3 md:mb-4 lg:mb-3 xl:mb-4 tracking-tighter uppercase">
             Our Values
           </p>
-          <h2 className="text-2xl lg:text-3xl font-extrabold text-gray-900">
+          <h2 className="text-2xl lg:text-2xl font-bold text-black">
             The Principles That Guide Us
           </h2>
           <motion.div
-            className="w-10 h-[3px] bg-primary rounded-full mx-auto mt-3"
+            className="w-10 h-0.75 bg-primary rounded-full mx-auto mt-3"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
@@ -96,7 +96,7 @@ const ValuesSection = () => {
               </motion.div>
 
               {/* Title */}
-              <h3 className="text-lg font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors duration-300">
+              <h3 className="text-lg font-bold text-bold mb-2 group-hover:text-primary transition-colors duration-300">
                 {value.title}
               </h3>
 

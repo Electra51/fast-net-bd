@@ -4,12 +4,11 @@ import Button from "@/Components/UI/Button";
 import { motion } from "framer-motion";
 import { ArrowRight, Headphones } from "lucide-react";
 
-
 const ProductsCTA = () => {
   return (
     <section className="pb-16 lg:pb-20 px-4 sm:px-6 lg:px-8">
       <motion.div
-        className="max-w-7xl mx-auto bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 rounded-2xl p-6 md:p-10 border border-primary/10"
+        className="max-w-7xl mx-auto bg-linear-to-r from-primary/5 via-primary/10 to-primary/5 rounded-2xl p-6 md:p-10 border border-primary/10"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
@@ -20,7 +19,7 @@ const ProductsCTA = () => {
           <div className="flex items-center gap-5 flex-1">
             {/* Icon */}
             <motion.div
-              className="flex-shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30"
+              className="shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/30"
               whileHover={{ scale: 1.1, rotate: 5 }}
             >
               <Headphones size={24} className="text-white md:w-7 md:h-7" />
@@ -43,7 +42,7 @@ const ProductsCTA = () => {
             size="lg"
             href="/contact"
             iconRight={ArrowRight}
-            className="flex-shrink-0"
+            className="shrink-0"
           >
             Contact Us
           </Button>

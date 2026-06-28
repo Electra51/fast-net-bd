@@ -122,14 +122,16 @@ const CTABanner = ({
             <div
               className={`flex ${
                 isCenter
-                  ? "flex-col items-center text-center"
+                  ? "flex-row items-center justify-between text-center"
                   : "flex-col lg:flex-row items-center justify-between"
               } gap-4 sm:gap-6 lg:gap-8`}
             >
               {/* Left Content */}
               <div
                 className={`flex ${
-                  isCenter ? "flex-col items-center" : "items-start"
+                  isCenter
+                    ? "flex-row items-center justify-between"
+                    : "items-start"
                 } gap-4 sm:gap-5 lg:gap-6 flex-1 w-full ${
                   isCenter ? "lg:max-w-2xl" : ""
                 }`}
