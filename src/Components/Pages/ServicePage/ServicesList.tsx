@@ -97,7 +97,7 @@ const ServicesList = () => {
   const [activeCategory, setActiveCategory] = useState("All Services");
 
   return (
-    <section className="py-16 lg:py-20">
+    <section className="py-10 lg:py-10">
       <div className="max-w-7xl mx-auto px-4">
         <div className="grid lg:grid-cols-[244px_1fr] gap-8">
           {/* Left Sidebar */}

@@ -48,19 +48,19 @@ const itemVariants = {
 
 const ProcessSection = () => {
   return (
-    <section className="pb-20 pt-6 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="pb-20 pt-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-5 lg:py-8 rounded-xl bg-[#fdf8f8] grid grid-cols-1 md:grid-cols-[30%_70%]">
         {/* Header */}
         <motion.div
-          className="mb-12 lg:mb-16"
+          className="mb-7 lg:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="text-primary font-bold text-xs tracking-[0.2em] uppercase mb-3">
+          <p className="text-primary font-bold text-xs lg:text-[13px] xl:text-sm md:mb-4 lg:mb-3 xl:mb-4 tracking-tighter uppercase mb-3">
             Our Process
           </p>
-          <h2 className="text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight">
+          <h2 className="text-3xl lg:text-2xl font-bold text-black leading-tight">
             Simple Steps.
             <br />
             Powerful <span className="text-primary">Results.</span>
@@ -69,7 +69,7 @@ const ProcessSection = () => {
 
         {/* Steps */}
         <motion.div
-          className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6"
+          className="relative grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -104,7 +104,7 @@ const ProcessSection = () => {
               {/* Icon Circle */}
               <div className="relative inline-flex mb-5">
                 <motion.div
-                  className="w-20 h-20 rounded-full bg-white border-2 border-primary/20 flex items-center justify-center shadow-sm"
+                  className="w-14 md:w-20 h-14 md:h-20 rounded-full bg-white border-2 border-primary/20 flex items-center justify-center shadow-sm"
                   whileHover={{ scale: 1.1, borderColor: "#ea1d25" }}
                 >
                   <step.icon size={28} className="text-primary" />
