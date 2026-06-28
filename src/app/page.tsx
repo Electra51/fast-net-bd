@@ -1,3 +1,4 @@
+import SecondSection from "@/Components/Pages/HomePage/SecondSection";
 import PageHero from "@/Components/UI/PageHero";
 import { heroConfigs } from "@/config/heroConfig";
 
@@ -6,8 +7,8 @@ export default function Home() {
     <div>
       {/* <HeroSection /> */}
       <PageHero config={heroConfigs.home} />
-      {/* <SecondSection />
-      <ServicesSection />
+      <SecondSection />
+      {/* <ServicesSection />
       <StatsSection />
       <ExperienceSection />
       <ProductsSection />
