@@ -6,7 +6,7 @@ import Image from "next/image";
 
 const ExperienceSection = () => {
   return (
-    <section className="py-16 lg:py-20">
+    <section className="py-12 lg:py-13 mx-4 md:mx-0">
       <div className="max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
           {/* Card 1: 15+ Years */}
@@ -18,7 +18,7 @@ const ExperienceSection = () => {
             transition={{ duration: 0.6 }}
           >
             {/* Content */}
-            <div className="p-8 lg:p-10 flex flex-col justify-center">
+            <div className="p-4 md:p-8 lg:p-10 flex flex-col justify-center">
               <motion.h2
                 className="text-4xl lg:text-4xl font-bold text-primary"
                 initial={{ scale: 0.8 }}
@@ -58,14 +58,14 @@ const ExperienceSection = () => {
 
           {/* Card 2: Future-Ready */}
           <motion.div
-            className="relative grid grid-cols-2 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500 group"
+            className="relative grid grid-cols-2 bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-500 group"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             {/* Content */}
-            <div className="p-8 lg:p-10 flex flex-col justify-center order-2 md:order-1">
+            <div className="p-4 md:p-8 lg:p-10 flex flex-col justify-center order-2 md:order-1">
               <h3 className="text-xl lg:text-xl font-bold text-black mb-3 w-35 ml-1 leading-5 -mt-1">
                 Future-Ready Infrastructure
               </h3>
@@ -84,7 +84,7 @@ const ExperienceSection = () => {
             </div>
 
             {/* Image */}
-            <div className="relative order-1 md:order-2">
+            <div className="relative order-2">
               <Image
                 src="/images/home/infrastructure.png"
                 alt="CCTV Solutions"

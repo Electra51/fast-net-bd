@@ -65,17 +65,16 @@ const itemVariants = {
 
 const ProductsSection = () => {
   return (
-    <section className="pb-20 pt-6">
+    <section className="pb-12 pt-6 mx-4 md:mx-0">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
         <motion.div
-          className="flex flex-col md:flex-row md:items-end md:justify-between mb-10 lg:mb-12 gap-4"
+          className="flex flex-col md:flex-row md:items-end md:justify-between mb-2 md:mt-0 lg:mb-12 gap-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           <div>
-            <p className="text-primary font-semibold text-sm uppercase mb-2">
+            <p className="text-primary font-bold text-xs lg:text-[13px] xl:text-sm mb-3 md:mb-4 lg:mb-3 xl:mb-4 tracking-tighter uppercase">
               Our Products
             </p>
             <h2 className="text-3xl lg:text-3xl font-bold text-black leading-9">
@@ -94,7 +93,6 @@ const ProductsSection = () => {
           </Button>
         </motion.div>
 
-        {/* Products Grid */}
         <motion.div
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4 lg:gap-4"
           variants={containerVariants}
@@ -108,7 +106,6 @@ const ProductsSection = () => {
               className="bg-white rounded-lg p-4 lg:p-4 hover:shadow-lg hover:border-primary/20 border border-gray-200 transition-all duration-300 group cursor-pointer"
               whileHover={{ y: -5 }}
             >
-              {/* Product Image */}
               <div className="relative h-24 lg:h-28 mb-4 flex items-center justify-center">
                 <Image
                   src={product.image}
@@ -119,7 +116,6 @@ const ProductsSection = () => {
                 />
               </div>
 
-              {/* Product Info */}
               <h3 className="text-sm lg:text-base font-bold text-gray-900 mb-1 line-clamp-2 min-h-10 leading-5">
                 {product.title}
               </h3>
@@ -127,7 +123,6 @@ const ProductsSection = () => {
                 {product.description}
               </p>
 
-              {/* Arrow */}
               <motion.div
                 className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300 ml-auto"
                 whileHover={{ scale: 1.1 }}

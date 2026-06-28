@@ -86,31 +86,9 @@ const PageHero = ({ config }: PageHeroProps) => {
 
   return (
     <section
-      className={`relative overflow-hidden bg-white pt-20 md:pt-20 lg:pt-24  ${config.page == "products" ? "pb-61 sm:pb-30" : " pb-12 sm:pb-12 lg:pb-16"}`}
+      className={`relative overflow-hidden bg-white pt-20 md:pt-20 lg:pt-24  ${config.page == "products" ? "pb-61 sm:pb-30" : " pb-9 md:pb-9 lg:pb-16"}`}
     >
       <div className="relative max-w-7xl mx-auto px-6 xs:px-8 md:px-12 lg:px-10 xl:px-4 pt-3 md:pt-6 lg:pt-12 xl:pt-16">
-        {/* Breadcrumb */}
-        {/* {config.showBreadcrumbs && (
-          <motion.nav
-            className="flex items-center gap-2 mb-6"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <Link
-              href="/"
-              className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-primary transition-colors"
-            >
-              <Home size={14} />
-              Home
-            </Link>
-            <ChevronRight size={14} className="text-gray-400" />
-            <span className="text-sm font-medium text-primary">
-              {config.breadcrumbLabel}
-            </span>
-          </motion.nav>
-        )} */}
-
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* Left Content */}
           <motion.div
@@ -119,19 +97,6 @@ const PageHero = ({ config }: PageHeroProps) => {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="z-60 relative"
           >
-            {/* Label */}
-            {/* <div className="mb-5">
-              <span className="text-primary font-bold text-xs tracking-[0.2em] uppercase">
-                {config.label}
-              </span>
-              <motion.div
-                className="mt-2 w-10 h-0.5 bg-primary"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-                style={{ originX: 0 }}
-              />
-            </div> */}
             <motion.p
               className="text-primary font-bold text-xs lg:text-[13px] xl:text-sm mb-3 md:mb-4 lg:mb-3 xl:mb-4 tracking-tighter uppercase"
               initial={{ opacity: 0, y: -20 }}
@@ -140,28 +105,6 @@ const PageHero = ({ config }: PageHeroProps) => {
             >
               {config.label}
             </motion.p>
-
-            {/* Heading */}
-            {/* <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-[1.1] mb-6">
-              {config.headingLine1}
-              <br />
-              {config.headingLine2Start && (
-                <span className="text-gray-900">
-                  {config.headingLine2Start}
-                </span>
-              )}
-              <span className="text-primary relative inline-block">
-                {config.headingLine2Highlight}
-                <motion.span
-                  className="absolute -bottom-1 left-0 w-full h-2 bg-primary/15 -z-10 rounded"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ delay: 0.8, duration: 0.7 }}
-                  style={{ originX: 0 }}
-                />
-              </span>
-            </h1> */}
-
             {/* Main Heading */}
             <motion.h1
               className="text-3xl xs:text-4xl md:text-5xl lg:text-[39px] xl:text-5xl font-bold text-black leading-8 xs:leading-10 md:leading-11 lg:leading-11 xl:leading-15 tracking-tighter mb-3 md:mb-4 lg:mb-3 xl:mb-4 relative z-50"
