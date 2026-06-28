@@ -3,11 +3,8 @@
 import { motion } from "framer-motion";
 import {
   ChevronRight,
-  //   Facebook,
   Headphones,
   Heart,
-  //   Instagram,
-  //   Linkedin,
   Mail,
   MapPin,
   Phone,
@@ -15,6 +12,12 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaYoutube,
+} from "react-icons/fa";
 import Swal from "sweetalert2";
 
 const quickLinks = [
@@ -52,27 +55,14 @@ const contactInfo = [
   },
 ];
 
-// const socialLinks = [
-//   { icon: Facebook, href: "#", label: "Facebook" },
-//   { icon: Linkedin, href: "#", label: "LinkedIn" },
-//   { icon: Youtube, href: "#", label: "YouTube" },
-//   { icon: Instagram, href: "#", label: "Instagram" },
-// ];
-
-const paymentMethods = [
-  "visa",
-  "mastercard",
-  "amex",
-  "discover",
-  "bKash",
-  "nagad",
-  "rocket",
-  "upay",
-  "tapnpay",
-  "paypal",
-  "stripe",
-  "skrill",
+const socialLinks = [
+  { name: "Facebook", href: "#", icon: FaFacebookF },
+  { name: "LinkedIn", href: "#", icon: FaLinkedinIn },
+  { name: "YouTube", href: "#", icon: FaYoutube },
+  { name: "Instagram", href: "#", icon: FaInstagram },
 ];
+
+const paymentLogos = ["/footer1.png", "/footer2.png"];
 
 const Footer = () => {
   const [email, setEmail] = useState("");
@@ -131,23 +121,24 @@ const Footer = () => {
 
             {/* Social Icons */}
             <div className="flex gap-3">
-              {/* {socialLinks.map((social, index) => (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  className="w-10 h-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center transition-all duration-300 group"
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  whileHover={{ scale: 1.1, y: -3 }}
-                >
-                  <social.icon
-                    size={18}
-                    className="text-gray-400 group-hover:text-white transition-colors"
-                  />
-                </motion.a>
-              ))} */}
+              {socialLinks.map((social, index) => {
+                const Icon = social.icon;
+                return (
+                  <motion.a
+                    key={social.name}
+                    href={social.href}
+                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center transition-all duration-300 group"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    whileHover={{ scale: 1.1, y: -3 }}
+                    aria-label={social.name}
+                  >
+                    <Icon className="text-gray-400 group-hover:text-white transition-colors text-lg" />
+                  </motion.a>
+                );
+              })}
             </div>
           </motion.div>
 
@@ -248,19 +239,20 @@ const Footer = () => {
                 <span className="absolute bottom-0 left-0 w-12 h-0.5 bg-primary" />
               </h3>
               <div className="flex gap-3">
-                {/* {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={social.label}
-                    href={social.href}
-                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center transition-all duration-300 group"
-                    whileHover={{ scale: 1.1, y: -3 }}
-                  >
-                    <social.icon
-                      size={18}
-                      className="text-gray-400 group-hover:text-white transition-colors"
-                    />
-                  </motion.a>
-                ))} */}
+                {socialLinks.map((social, index) => {
+                  const Icon = social.icon;
+                  return (
+                    <motion.a
+                      key={social.name}
+                      href={social.href}
+                      className="w-10 h-10 rounded-full bg-white/5 hover:bg-primary flex items-center justify-center transition-all duration-300 group"
+                      whileHover={{ scale: 1.1, y: -3 }}
+                      aria-label={social.name}
+                    >
+                      <Icon className="text-gray-400 group-hover:text-white transition-colors text-lg" />
+                    </motion.a>
+                  );
+                })}
               </div>
             </div>
 
@@ -299,31 +291,38 @@ const Footer = () => {
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           {/* Payment Methods */}
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="text-sm text-gray-400 mr-2">We Accept</span>
-            {paymentMethods.map((method, index) => (
-              <motion.div
-                key={method}
-                className="h-8 px-3 bg-white/5 rounded flex items-center justify-center"
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.03 }}
-              >
-                <span className="text-xs font-medium text-gray-300 capitalize">
-                  {method}
+          <div className="mb-6">
+            <span className="text-sm text-gray-400 mr-4 mb-3 inline-block">
+              We Accept
+            </span>
+            <div className="flex flex-wrap items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+              <div className="flex justify-normal items-center w-full">
+                <Image
+                  src={"/footer1.png"}
+                  alt={""}
+                  width={480}
+                  height={24}
+                  className="w-full h-full object-contain"
+                />
+                <Image
+                  src={"/footer2.png"}
+                  alt={""}
+                  width={480}
+                  height={24}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+
+              <div className="shrink-0 h-8 px-3 bg-[#ea1d25]/20 rounded-md flex items-center justify-center ml-2">
+                <span className="text-xs font-bold text-primary whitespace-nowrap">
+                  SSL COMMERZ
                 </span>
-              </motion.div>
-            ))}
-            <div className="ml-auto h-8 px-4 bg-[#ea1d25]/20 rounded flex items-center">
-              <span className="text-xs font-bold text-primary">
-                SSL COMMERZ
-              </span>
+              </div>
             </div>
           </div>
 
           {/* Bottom Bar */}
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400 pt-4 border-t border-white/5">
             <p>© 2024 Fastnet BD. All Rights Reserved.</p>
             <p className="flex items-center gap-2">
               Designed with
